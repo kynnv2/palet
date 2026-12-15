@@ -6,7 +6,7 @@ import { auditPanel } from './audit';
 import type { Context, Panel, View } from './context';
 import { startPanel, tunePanel } from './controls';
 import { h, icon, segmented } from './dom';
-import { pluginPanel } from './plugins';
+import { openInstall, pluginPanel, usePanel } from './plugins';
 import { previewPanel } from './preview';
 import { openShare } from './share';
 import { readStorage, Store, writeStorage } from './store';
@@ -100,15 +100,15 @@ export function mount(root: HTMLElement): void {
         'header',
         { class: 'top' },
         h('div', { class: 'brand' }, h('span', { class: 'mark' }, 'Palet'), h('a', { href: 'https://sobremesadigital.com.tr', rel: 'noopener' }, t.by)),
-        h('div', { class: 'bar' }, undo, redo, language.el, h('button', { type: 'button', class: 'btn primary', onClick: () => openShare(context) }, t.share)),
+        h('div', { class: 'bar' }, undo, redo, language.el, h('button', { type: 'button', class: 'btn', onClick: () => openShare(context) }, t.share), h('button', { type: 'button', class: 'btn primary', onClick: () => openInstall() }, t.installTheme)),
       ),
       h(
         'main',
         { id: 'main', tabIndex: -1 },
         h('div', { class: 'intro' }, h('h1', {}, t.headline), h('p', {}, t.lead)),
-        h('div', { class: 'bench' }, start.el, h('div', { class: 'stage' }, preview.el, swatches.el), tune.el),
-        audit.el,
+        h('div', { class: 'bench' }, start.el, h('div', { class: 'stage' }, preview.el, usePanel(context), swatches.el), tune.el),
         plugins.el,
+        audit.el,
       ),
       h('footer', {}, h('p', {}, t.footer)),
     );

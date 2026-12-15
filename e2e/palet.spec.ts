@@ -120,12 +120,23 @@ test('paylaşım görseli iner', async ({ page }, info) => {
 
 test('VS Code eklenti paketi iner', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'VS Code', exact: true }).click();
+  await page.getByRole('button', { name: 'VS Code', exact: true }).last().click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'palet-granit.vsix indir' }).click(),
   ]);
   expect(readFileSync(await download.path()).subarray(0, 2).toString()).toBe('PK');
+});
+
+test('tema seçen kişi sonraki adımı görür ve kuruluma ulaşır', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Erguvan', exact: true }).click();
+  await page.getByRole('region', { name: 'Bu temayı nerede kullanacaksın?' }).getByRole('button', { name: 'VS Code' }).click();
+  await expect(page.locator('#plugin-title')).toHaveText('VS Code');
+  await expect(page.locator('#plugin-title')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'palet-erguvan.vsix indir' })).toBeInViewport();
+  await page.getByRole('button', { name: 'Temayı kur' }).click();
+  await expect(page.locator('#plugins-title')).toBeInViewport();
 });
 
 test('kullanıcı kendi eklentisini ekler, sayfa yenilenince durur, siler', async ({ page }) => {

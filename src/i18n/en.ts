@@ -88,8 +88,13 @@ export const en: Dictionary = {
   ok: 'Passed',
   bad: 'Failed',
 
-  plugins: 'Plugins',
-  pluginsIntro: 'Take your theme to the tools you use. Missing one? Write your own plugin.',
+  installTheme: 'Install theme',
+  useTitle: 'Where will you use this theme?',
+  useHint: 'Pick your program to get its file and step-by-step setup.',
+  useOther: 'Another program',
+
+  plugins: 'Install and plugins',
+  pluginsIntro: 'Pick your program, download or copy the file, then follow the steps below it. Program missing? Write your own plugin.',
   categories: {
     terminal: 'Terminal', editor: 'Editor', agent: 'AI agent', web: 'Web', custom: 'Your plugins',
   },

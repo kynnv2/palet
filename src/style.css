@@ -139,6 +139,8 @@ main > * { min-width: 0; }
 .ed-status { display: flex; gap: 1.5rem; padding: 0.3rem 1rem; background: var(--t-sunken); border-top: 1px solid var(--t-border); color: var(--t-muted); font-size: 0.78rem; }
 .ed-status b { margin-block: -0.3rem; margin-inline-start: -1rem; padding: 0.3rem 1rem; background: var(--t-accent); color: var(--t-onAccent); font-weight: 600; }
 
+.use { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; padding: 1.1rem 1.15rem; background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; }
+
 /* --- Renkler --- */
 .colors .title { margin-bottom: 0.75rem; }
 .chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }

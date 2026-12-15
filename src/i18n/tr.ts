@@ -86,8 +86,13 @@ export const tr = {
   ok: 'Geçti',
   bad: 'Geçmedi',
 
-  plugins: 'Eklentiler',
-  pluginsIntro: 'Temanı kullandığın araca götür. Aradığın yoksa kendi eklentini yaz.',
+  installTheme: 'Temayı kur',
+  useTitle: 'Bu temayı nerede kullanacaksın?',
+  useHint: 'Programını seç; dosyasını ve adım adım kurulumunu göstereyim.',
+  useOther: 'Başka bir program',
+
+  plugins: 'Kurulum ve eklentiler',
+  pluginsIntro: 'Programını seç, dosyayı indir ya da kopyala, altındaki adımları izle. Aradığın program yoksa kendi eklentini yaz.',
   categories: {
     terminal: 'Terminal', editor: 'Editör', agent: 'Yapay zekâ ajanı', web: 'Web', custom: 'Senin eklentilerin',
   },

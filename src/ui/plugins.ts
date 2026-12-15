@@ -18,6 +18,40 @@ function loadCustom(): CustomPlugin[] {
   }
 }
 
+/** Sayfanın başka yerinden kurulumu açar; kimlik verilmezse yalnız bölüme götürür. */
+export function openInstall(id?: string): void {
+  document.dispatchEvent(new CustomEvent('palet:install', { detail: id }));
+}
+
+let onInstall: (event: Event) => void = () => {};
+
+/** Önizlemenin altındaki sonraki adım: temayı seçen kişi ne yapacağını burada görür. */
+export function usePanel({ t, lang, view }: Context): HTMLElement {
+  const common = {
+    windows: ['windows-terminal', 'vscode', 'statusline'],
+    mac: ['iterm2', 'vscode', 'statusline'],
+    linux: ['ghostty', 'kitty', 'vscode', 'statusline'],
+  }[view.os];
+  return h(
+    'section',
+    { class: 'use', 'aria-labelledby': 'use-title' },
+    h('div', { class: 'stack' }, h('h2', { id: 'use-title' }, t.useTitle), h('p', { class: 'hint' }, t.useHint)),
+    h(
+      'div',
+      { class: 'bar' },
+      ...common.map((id) => {
+        const { label } = PLUGINS.find((plugin) => plugin.id === id)!;
+        return h(
+          'button',
+          { type: 'button', class: 'btn primary', onClick: () => openInstall(id) },
+          typeof label === 'string' ? label : label[lang],
+        );
+      }),
+      h('button', { type: 'button', class: 'btn', onClick: () => openInstall() }, t.useOther),
+    ),
+  );
+}
+
 export function pluginPanel(context: Context): Panel {
   const { store, view, lang, t, toast } = context;
   let custom = loadCustom();
@@ -156,7 +190,7 @@ export function pluginPanel(context: Context): Panel {
       h(
         'div',
         { class: 'plugin-head' },
-        h('h3', {}, labelOf(plugin)),
+        h('h3', { id: 'plugin-title', tabIndex: -1 }, labelOf(plugin)),
         h('div', { class: 'bar' }, save, copy, own ? h('button', { type: 'button', class: 'btn', onClick: () => openEditor(own) }, t.editPlugin) : null),
       ),
       ...[plugin.about, plugin.note].flatMap((text, i) => (text ? [h('p', { class: i ? 'hint' : '' }, text[lang])] : [])),
@@ -315,11 +349,21 @@ export function pluginPanel(context: Context): Panel {
   drawMenu();
   drawDetail();
 
+  document.removeEventListener('palet:install', onInstall);
+  onInstall = (event) => {
+    const id = (event as CustomEvent<string | undefined>).detail;
+    if (id) choose(id);
+    const title = document.getElementById(id ? 'plugin-title' : 'plugins-title');
+    document.getElementById('plugins')?.scrollIntoView({ block: 'start' });
+    title?.focus({ preventScroll: true });
+  };
+  document.addEventListener('palet:install', onInstall);
+
   return {
     el: h(
       'section',
       { class: 'plugins', id: 'plugins', 'aria-labelledby': 'plugins-title' },
-      h('div', { class: 'title' }, h('h2', { id: 'plugins-title' }, t.plugins), h('p', { class: 'hint' }, t.pluginsIntro)),
+      h('div', { class: 'title' }, h('h2', { id: 'plugins-title', tabIndex: -1 }, t.plugins), h('p', { class: 'hint' }, t.pluginsIntro)),
       h('div', { class: 'plugin-layout' }, menu, detail),
     ),
     update: () => refresh(),
