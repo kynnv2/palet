@@ -1,5 +1,7 @@
 # Katkı / Contributing
 
+Katılmadan önce [topluluk kurallarını](CODE_OF_CONDUCT.md) oku.
+
 ## Topluluğa eklenti göndermek (kod bilmen gerekmez)
 
 1. Topluluk sayfasında **Eklenti yaz** ya da bir eklentide **Türet**.

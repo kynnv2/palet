@@ -5,8 +5,10 @@ import { check, errorsOf } from '../src/community/check';
 import { parseEntry, serializeEntry } from '../src/community/file';
 import { installSkill } from '../src/community/install';
 import { skillFile } from '../src/community/skill';
+import { newTopicUrl } from '../src/community/talk';
 import { submitUrl } from '../src/community/submit';
 import type { Entry, SkillEntry } from '../src/community/types';
+import { RULES, rulesMarkdown } from '../src/i18n/rules';
 import { PRESETS } from '../src/core/presets';
 import { fill } from '../src/plugins/custom';
 
@@ -111,5 +113,19 @@ describe('beceri kurulumu', () => {
     expect(text('codex', 'mac')).toContain('`$x`');
     expect(text('cursor', 'mac')).toContain('~/.agents/skills/x/SKILL.md');
     expect(text('claude-app', 'mac')).toContain('Upload skill');
+  });
+});
+
+describe('sohbet ve kurallar', () => {
+  it('CODE_OF_CONDUCT.md sitedeki kurallarla aynıdır', () => {
+    expect(readFileSync('CODE_OF_CONDUCT.md', 'utf8')).toBe(`${rulesMarkdown('tr')}\n\n---\n\n${rulesMarkdown('en')}\n`);
+    expect(RULES.en.rules).toHaveLength(RULES.tr.rules.length);
+    expect(RULES.en.results).toHaveLength(RULES.tr.results.length);
+  });
+
+  it('konu bağlantısı başlığı güvenle taşır', () => {
+    const url = new URL(newTopicUrl('sahip/depo', 'help', 'a&b #1'));
+    expect(url.searchParams.get('title')).toBe('a&b #1');
+    expect(url.searchParams.get('category')).toBe('q-a');
   });
 });

@@ -1,10 +1,13 @@
 import { CATALOG } from '../community/catalog';
 import { skillFile } from '../community/skill';
 import { AGENTS, installSkill, type Agent } from '../community/install';
+import { newTopicUrl, roomUrl, type Room } from '../community/talk';
 import type { Entry, SkillEntry, TemplateEntry } from '../community/types';
+import { REPO } from '../config';
 import type { Theme } from '../core/theme';
 import { DICTIONARIES, type Lang } from '../i18n';
 import { GALLERY } from '../i18n/gallery';
+import { RULES } from '../i18n/rules';
 import type { Os } from '../plugins';
 import { fill, safeFile } from '../plugins/custom';
 import { zip } from '../plugins/zip';
@@ -16,8 +19,9 @@ import { Store } from './store';
 
 type Filter = 'all' | Entry['kind'];
 
-/** Adres: boş = liste · #kimlik = ayrıntı · #yeni = yaz · #yeni:kimlik = türet */
+/** Adres: boş = liste · #kimlik = ayrıntı · #yeni = yaz · #yeni:kimlik = türet · #kurallar */
 export const NEW = 'yeni';
+const RULES_ROUTE = 'kurallar';
 
 export interface GalleryContext {
   lang: Lang;
@@ -107,6 +111,54 @@ export function mountGallery(root: HTMLElement): void {
         count,
         list,
       ),
+      ...talkPanel(),
+    ];
+  };
+
+  const external = (href: string, label: string, className?: string) =>
+    h('a', { href, class: className, target: '_blank', rel: 'noopener' }, label);
+
+  const talkPanel = (): HTMLElement[] => {
+    if (!REPO) return [];
+    const repo = REPO;
+    const t = GALLERY[lang];
+    return [
+      h(
+        'section',
+        { class: 'talk', id: 'sohbet', 'aria-labelledby': 'talk-title' },
+        h('h2', { id: 'talk-title' }, t.talkTitle),
+        h('p', { class: 'hint' }, t.talkIntro),
+        h('p', {}, h('a', { href: `#${RULES_ROUTE}` }, t.rulesLink)),
+        h(
+          'ul',
+          { class: 'entries' },
+          ...(Object.entries(t.rooms) as [Room, string[]][]).map(([room, [name, about]]) =>
+            h('li', {}, h('h3', {}, external(roomUrl(repo, room), name!)), h('p', {}, about!)),
+          ),
+        ),
+      ),
+    ];
+  };
+
+  const rulesView = (): HTMLElement[] => {
+    const r = RULES[lang];
+    const block = (title: string, items: readonly string[]) =>
+      h('section', { class: 'rules' }, h('h2', {}, title), h('ul', {}, ...items.map((item) => h('li', {}, item))));
+    return [
+      h(
+        'div',
+        { class: 'intro' },
+        h('p', {}, h('a', { href: '#' }, GALLERY[lang].back)),
+        h('h1', {}, r.title),
+        h('p', {}, r.intro),
+      ),
+      h(
+        'section',
+        { class: 'rules', 'aria-label': r.title },
+        h('ol', {}, ...r.rules.map(([name, text]) => h('li', {}, h('strong', {}, name), ` ${text}`))),
+      ),
+      block(r.resultTitle, r.results),
+      block(r.reportTitle, r.report),
     ];
   };
 
@@ -240,6 +292,7 @@ export function mountGallery(root: HTMLElement): void {
           { class: 'bar' },
           h('a', { class: 'btn', href: `#${NEW}:${entry.id}`, title: t.remixHint }, t.remix),
           copyButton(() => location.href, t.link),
+          REPO ? external(newTopicUrl(REPO, 'help', entry.title[lang]), t.discuss, 'btn') : null,
         ),
       ),
       ...(entry.kind === 'skill' ? skillBody(entry) : templateBody(entry, theme)),
@@ -259,6 +312,9 @@ export function mountGallery(root: HTMLElement): void {
     if (route === NEW) {
       view = editorView(context, CATALOG.find((other) => other.id === from));
       title = `${t.editorTitle} · Palet`;
+    } else if (route === RULES_ROUTE) {
+      view = rulesView();
+      title = `${RULES[lang].title} · Palet`;
     } else if (entry) {
       view = detailView(entry, theme);
       title = `${entry.title[lang]} · Palet`;

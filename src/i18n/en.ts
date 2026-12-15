@@ -1,7 +1,7 @@
 import type { Dictionary } from './tr';
 
 export const en: Dictionary = {
-  title: 'Palet · A theme workshop for terminals, editors and AI tools',
+  title: 'Palet · A theme workshop and plugin community for AI agents',
   by: 'Sobremesa Digital',
   skip: 'Skip to content',
   headline: 'Pick one color. The rest falls in line.',

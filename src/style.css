@@ -292,3 +292,10 @@ a.btn:not(.primary) { color: var(--text); }
   .pages { order: 3; width: 100%; }
   .pages a { flex: 1; }
 }
+.talk { display: grid; gap: 0.6rem; }
+.entries h3 { font-size: 1.05rem; }
+.rules { display: grid; gap: 0.75rem; max-width: 42rem; }
+.rules ol, .rules ul { display: grid; gap: 0.7rem; padding-inline-start: 1.4rem; }
+.rules ol { list-style: decimal; }
+.rules ul { list-style: disc; }
+.rules li::marker { color: var(--accentText); }

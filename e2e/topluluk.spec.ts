@@ -19,7 +19,7 @@ const test = base.extend<{ guard: void }>({
 });
 
 const URL = '/topluluk.html';
-const entries = (page: Page) => page.locator('.entries li');
+const entries = (page: Page) => page.locator('.entries').first().locator('li');
 
 test('tema sayfasından topluluğa geçilir, seçili tema korunur', async ({ page }) => {
   await page.goto('/');
@@ -110,6 +110,17 @@ test('gönder düğmesi GitHub’da dolu dosya sayfasını açar', async ({ page
   expect(opened).toContain('based-on: tmux');
 });
 
+test('sohbet bölümleri ve kurallar', async ({ page }) => {
+  await page.goto(URL);
+  const talk = page.getByRole('region', { name: 'Tanış ve konuş' });
+  await expect(talk.getByRole('link', { name: 'Tanışma ve sohbet' })).toHaveAttribute('href', /discussions\/categories\/general$/);
+  await talk.getByRole('link', { name: 'kuralları oku' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Topluluk kuralları');
+  await expect(page.locator('.rules ol li')).toHaveCount(7);
+  await page.goto(`${URL}#bug-hunter`);
+  await expect(page.getByRole('link', { name: 'Bunu konuş' })).toHaveAttribute('href', /discussions\/new\?category=q-a/);
+});
+
 test('olmayan eklenti ve bozuk adres sayfayı bozmaz', async ({ page }) => {
   await page.goto(`${URL}#yok-boyle`);
   await expect(page.getByText('Bu eklenti bulunamadı')).toBeVisible();
@@ -119,7 +130,7 @@ test('olmayan eklenti ve bozuk adres sayfayı bozmaz', async ({ page }) => {
   await expect(entries(page)).toHaveCount(16);
 });
 
-for (const hash of ['', '#bug-hunter', '#tailwind', '#yeni', '#yeni:tmux']) {
+for (const hash of ['', '#bug-hunter', '#tailwind', '#yeni', '#yeni:tmux', '#kurallar']) {
   test(`erişilebilirlik ve taşma: topluluk${hash}`, async ({ page }, info) => {
     await page.goto(URL + hash);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

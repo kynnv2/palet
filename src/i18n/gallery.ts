@@ -29,6 +29,17 @@ const tr = {
   trust: 'Beceri, ajanına verilen bir talimattır. Kurmadan önce okuyup ne istediğine bak.',
   missing: 'Bu eklenti bulunamadı. Adı değişmiş ya da kaldırılmış olabilir.',
 
+  talkTitle: 'Tanış ve konuş',
+  talkIntro: 'Sohbet GitHub’da yürür; yazmak için ücretsiz bir GitHub hesabı yeter, okumak herkese açık.',
+  rooms: {
+    meet: ['Tanışma ve sohbet', 'Kimsin, ne yapıyorsun? Takma adla da olur.'],
+    help: ['Yardım iste', 'Takıldığın yeri sor, bildiğini yanıtla.'],
+    show: ['Yaptığını göster', 'Eklentini ya da temanı anlat.'],
+    ideas: ['Fikir ver', 'Palet’te ne olsun istersin?'],
+  },
+  rulesLink: 'Yazmadan önce kuralları oku',
+  discuss: 'Bunu konuş',
+
   editorTitle: 'Eklenti yaz',
   remixTitle: (name: string) => `“${name}” eklentisinden türet`,
   editorIntro: 'Doldurdukça denetlenir ve bu tarayıcıda saklanır. Çalışan kod kabul edilmez; yalnız talimat metni ve renk şablonu.',
@@ -107,6 +118,17 @@ const en: GalleryText = {
   themed: (name) => `Filled with the colors of your “${name}” theme.`,
   trust: 'A skill is an instruction to your agent. Read what it asks for before installing.',
   missing: 'Couldn’t find this plugin. It may have been renamed or removed.',
+
+  talkTitle: 'Meet and talk',
+  talkIntro: 'Conversations happen on GitHub. Anyone can read; posting needs a free GitHub account.',
+  rooms: {
+    meet: ['Introductions and chat', 'Who are you, what do you make? A nickname is fine.'],
+    help: ['Ask for help', 'Ask where you’re stuck, answer what you know.'],
+    show: ['Show your work', 'Tell us about your plugin or theme.'],
+    ideas: ['Suggest an idea', 'What should Palet do next?'],
+  },
+  rulesLink: 'Read the rules before posting',
+  discuss: 'Talk about this',
 
   editorTitle: 'Write a plugin',
   remixTitle: (name) => `Remix “${name}”`,
