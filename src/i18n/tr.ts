@@ -1,5 +1,5 @@
 export const tr = {
-  title: 'Palet · Terminal, editör ve yapay zekâ araçları için tema atölyesi',
+  title: 'Palet · Yapay zekâ ajanları için tema atölyesi ve eklenti topluluğu',
   by: 'Sobremesa Digital',
   skip: 'İçeriğe geç',
   headline: 'Tek bir renk seç, gerisi uysun.',

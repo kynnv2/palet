@@ -6,7 +6,7 @@
   "description": "Yapay zekâ ajanları için tema atölyesi ve eklenti topluluğu",
   "author": "Sobremesa Digital",
   "license": "MIT",
-  "homepage": "https://sobremesadigital.com.tr",
+  "homepage": "https://palet.sobremesadigital.com.tr",
   "engines": {
     "node": ">=22"
   },
