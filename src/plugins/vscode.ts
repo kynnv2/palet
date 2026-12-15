@@ -269,6 +269,24 @@ const CONTENT_TYPES = `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="json" ContentType="application/json" /><Default Extension="vsixmanifest" ContentType="text/xml" /></Types>
 `;
 
+const install = (app: string): Plugin['install'] => (theme) => {
+  const file = `palet-${slugify(theme.name)}.vsix`;
+  const steps = (keys: string): Localized<string[]> => ({
+    tr: [
+      `\`${file}\` eklenti paketini indir.`,
+      `${app} içinde ${keys} ile komut paletini aç, \`Install from VSIX\` yaz, çıkan komutu seç ve dosyayı göster.`,
+      `Komut paletinde bu kez \`Color Theme\` yaz ve “${theme.name}” seç.`,
+    ],
+    en: [
+      `Download the \`${file}\` extension package.`,
+      `In ${app}, open the Command Palette with ${keys}, type \`Install from VSIX\`, choose the command and pick the file.`,
+      `Open the Command Palette again, type \`Color Theme\` and choose “${theme.name}”.`,
+    ],
+  });
+  const pc = steps('`Ctrl` + `Shift` + `P`');
+  return { windows: pc, mac: steps('`Cmd` + `Shift` + `P`'), linux: pc };
+};
+
 export const vscode: Plugin = {
   id: 'vscode',
   label: 'VS Code',
@@ -286,21 +304,21 @@ export const vscode: Plugin = {
       ...build(theme).map((file) => ({ ...file, path: `extension/${file.path}` })),
     ]),
   }),
-  install: (theme) => {
-    const file = `palet-${slugify(theme.name)}.vsix`;
-    const steps = (keys: string): Localized<string[]> => ({
-      tr: [
-        `\`${file}\` eklenti paketini indir.`,
-        `VS Code’da ${keys} ile komut paletini aç, \`Install from VSIX\` yaz, çıkan komutu seç ve dosyayı göster.`,
-        `Komut paletinde bu kez \`Color Theme\` yaz ve “${theme.name}” seç.`,
-      ],
-      en: [
-        `Download the \`${file}\` extension package.`,
-        `In VS Code, open the Command Palette with ${keys}, type \`Install from VSIX\`, choose the command and pick the file.`,
-        `Open the Command Palette again, type \`Color Theme\` and choose “${theme.name}”.`,
-      ],
-    });
-    const pc = steps('`Ctrl` + `Shift` + `P`');
-    return { windows: pc, mac: steps('`Cmd` + `Shift` + `P`'), linux: pc };
+  install: install('VS Code'),
+};
+
+export const cursor: Plugin = {
+  ...vscode,
+  id: 'cursor',
+  label: 'Cursor',
+  category: 'agent',
+  about: {
+    tr: 'Cursor editörünün bütün arayüzünü ve kodunu boyar.',
+    en: 'Colors the whole Cursor editor and its code.',
   },
+  note: {
+    tr: 'Yeni adı Grok Build. Tema yalnız editör görünümünde çalışır; ajan penceresi ve terminal sürümü şimdilik özel tema kabul etmiyor.',
+    en: 'Now named Grok Build. The theme applies to the editor view; the agents window and terminal version don’t accept custom themes yet.',
+  },
+  install: install('Cursor'),
 };

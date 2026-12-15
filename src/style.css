@@ -260,3 +260,35 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.875rem;
 @media (forced-colors: active) {
   .chip, .preset, .sample, .sample i, .dots i, .swap i, .window, .matrix td { forced-color-adjust: none; }
 }
+
+/* --- Topluluk --- */
+.pages { display: flex; gap: 0.25rem; margin-inline-end: auto; }
+.pages a { display: grid; place-items: center; min-height: 2.5rem; padding: 0 0.85rem; color: var(--muted); text-decoration: none; border-radius: var(--r); }
+.pages a:hover { color: var(--text); }
+.pages a[aria-current] { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px var(--accent); border-radius: 0; }
+main a:not(.btn), .entries a { color: var(--accentText); text-underline-offset: 3px; }
+a.btn { text-decoration: none; }
+a.btn:not(.primary) { color: var(--text); }
+.narrow { width: min(100%, 56rem); gap: 2.5rem; }
+.narrow .intro { margin-bottom: 0; }
+.narrow .intro .bar { margin-top: 0.4rem; }
+.narrow pre { max-height: none; }
+.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.finder { margin-bottom: 1rem; }
+.finder .field { flex: 1 1 14rem; width: auto; }
+.entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 2rem; margin-top: 0.75rem; }
+.entries li { position: relative; display: grid; align-content: start; gap: 0.35rem; padding-block: 1.15rem; border-top: 1px solid var(--line); }
+.entries h2 { font-size: 1.1rem; }
+.entries a { text-decoration: none; }
+/* Bütün satır tıklanır, ama ekran okuyucu tek bağlantı görür. */
+.entries a::after { content: ''; position: absolute; inset: 0; }
+.entries li:hover a { text-decoration: underline; }
+.narrow > form { display: grid; gap: 1rem; }
+.narrow > form > .seg { justify-self: start; }
+.findings { display: grid; gap: 0.5rem; }
+.findings li { display: flex; gap: 0.6rem; align-items: baseline; }
+.findings .icon { translate: 0 0.15em; }
+@media (max-width: 700px) {
+  .pages { order: 3; width: 100%; }
+  .pages a { flex: 1; }
+}

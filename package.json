@@ -1,9 +1,9 @@
 {
   "name": "palet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Terminal, editör ve yapay zekâ araçları için tema atölyesi",
+  "description": "Yapay zekâ ajanları için tema atölyesi ve eklenti topluluğu",
   "author": "Sobremesa Digital",
   "license": "MIT",
   "homepage": "https://sobremesadigital.com.tr",

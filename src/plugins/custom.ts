@@ -105,7 +105,10 @@ export function parse(source: string, id: string = newId()): CustomPlugin | null
   return { id, name: label, file: file.slice(0, 80), template, steps };
 }
 
-export const PLACEHOLDERS: readonly string[] = ['name', 'slug', 'mode', 'accent', ...SLOTS];
+export const PLACEHOLDERS: readonly string[] = [
+  'name', 'slug', 'mode', ...SLOTS,
+  'accent', 'onAccent', 'muted', 'border', 'sunken', 'raised', 'overlay', 'lineHighlight', 'addedBg', 'removedBg',
+];
 
 /** Boş sayfa korkusuna karşı başlangıç örneği. */
 export const STARTER: Omit<CustomPlugin, 'id'> = {

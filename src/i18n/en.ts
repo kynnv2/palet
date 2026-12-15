@@ -5,7 +5,7 @@ export const en: Dictionary = {
   by: 'Sobremesa Digital',
   skip: 'Skip to content',
   headline: 'Pick one color. The rest falls in line.',
-  lead: 'Palet builds a readable theme from your color and takes it to your terminal, editor and AI agent.',
+  lead: 'Palet builds a readable theme from your color and takes it to AI tools such as Claude, Codex and Cursor, and to your terminal and editor.',
   undo: 'Undo',
   redo: 'Redo',
   share: 'Share',
@@ -91,6 +91,7 @@ export const en: Dictionary = {
   installTheme: 'Install theme',
   useTitle: 'Where will you use this theme?',
   useHint: 'Pick your program to get its file and step-by-step setup.',
+  useTerminal: 'My terminal',
   useOther: 'Another program',
 
   plugins: 'Install and plugins',

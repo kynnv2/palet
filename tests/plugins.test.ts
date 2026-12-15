@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PRESETS } from '../src/core/presets';
 import { ANSI, SLOTS, type Theme } from '../src/core/theme';
+import { wcag } from '../src/core/contrast';
 import { PLUGINS, type Plugin } from '../src/plugins';
+import { desktopTokens } from '../src/plugins/claude-desktop';
 import { fill, parse, PLACEHOLDERS, safeFile, serialize, STARTER, toPlugin } from '../src/plugins/custom';
 import { crc32, zip } from '../src/plugins/zip';
 
@@ -112,6 +114,43 @@ describe('VS Code', () => {
   it('crc32 başvuru değeri', () => {
     expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926);
     expect([...zip([]).slice(0, 4)]).toEqual([0x50, 0x4b, 5, 6]);
+  });
+});
+
+describe('ajan temaları', () => {
+  it('Claude Code: yazı her fark zemininde okunur', () => {
+    for (const { name, colors } of PRESETS) {
+      const { base, overrides } = JSON.parse(contentOf('claude-code', { name, colors }));
+      expect(['dark', 'light']).toContain(base);
+      for (const hex of Object.values(overrides)) expect(hex).toMatch(/^#[0-9A-F]{6}$/);
+      for (const key of ['diffAdded', 'diffRemoved', 'diffAddedWord', 'diffRemovedWord', 'userMessageBackground', 'selectionBg']) {
+        expect(wcag(overrides.text, overrides[key]), `${name} ${key}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('Codex: dosya adı yerleşik temalarla çakışmaz', () => {
+    expect(byId('codex-cli').build({ ...granit, name: 'Nord' })[0]!.path).toBe('palet-nord.tmTheme');
+  });
+
+  it('Codex uygulaması: metin tek satırdır ve kipi doğrudur', () => {
+    const text = contentOf('codex-app', light);
+    expect(text.trim()).not.toContain('\n');
+    const data = JSON.parse(text.replace('codex-theme-v1:', ''));
+    expect(data.variant).toBe('light');
+    expect(data.theme.surface).toBe(light.colors.background.toLowerCase());
+  });
+
+  it('Claude masaüstü: her yüzeyde yazı okunur', () => {
+    for (const { name, colors } of PRESETS) {
+      const tokens = desktopTokens({ name, colors });
+      const dark = colors.background === tokens['gray-900'];
+      const surfaces = dark ? [900, 850, 830, 800] : [20, 10, 0];
+      for (const stop of surfaces) {
+        expect(wcag(tokens[dark ? 'gray-50' : 'gray-900']!, tokens[`gray-${stop}`]!)).toBeGreaterThanOrEqual(7);
+        expect(wcag(tokens['gray-400']!, tokens[`gray-${stop}`]!)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 });
 

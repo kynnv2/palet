@@ -1,8 +1,8 @@
 # Palet
 
-**Terminal, editör ve yapay zekâ araçları için tema atölyesi.** [English below](#english)
+**Yapay zekâ ajanları için tema atölyesi ve eklenti topluluğu.** [English below](#english)
 
-Tek bir renk seç; Palet ondan 20 renklik, okunaklı bir tema kursun ve kullandığın araca götürsün. Tamamen tarayıcıda çalışır: sunucu, hesap, izleme yok.
+Tek bir renk seç; Palet ondan 20 renklik, okunaklı bir tema kursun ve Claude, Codex, Cursor gibi araçlara, terminaline, editörüne götürsün. Toplulukta başkalarının yazdığı becerileri kur, değiştir, kendininkini paylaş. Tamamen tarayıcıda çalışır: sunucu, hesap, izleme yok.
 
 ![Granit teması: solda bir kodlama ajanı oturumu, sağda 16 renk](docs/granit.png)
 
@@ -15,14 +15,33 @@ Tek bir renk seç; Palet ondan 20 renklik, okunaklı bir tema kursun ve kulland�
 
 ## Eklentiler
 
-| Tür | Eklentiler |
+| Uyumlu olduğu ajan | Ne boyanır? |
+| --- | --- |
+| Claude Code | Yazılar, çerçeveler, farklar, durum renkleri |
+| Claude masaüstü | Kodlama oturumlarının bütün görünümü |
+| Codex (terminal) | Kod, farklar, başlıklar, vurgu |
+| Codex (uygulama) | Zemin, yazı, vurgu, fark renkleri |
+| Cursor | Editör görünümü (ajan penceresi özel tema kabul etmiyor) |
+
+Terminalde çalışan ajanlar pencere zeminini terminalden alır; tam uyum için aynı temayı terminaline de kur.
+
+| Diğer | Eklentiler |
 | --- | --- |
 | Terminal | Windows Terminal, iTerm2, Ghostty, Kitty, WezTerm, Alacritty |
 | Editör | VS Code (kurulabilir `.vsix` paketi) |
 | Yapay zekâ ajanı | Ajan durum satırı (Claude Code ile uyumlu), `DESIGN.md` üreticisi |
 | Web | CSS değişkenleri |
 
-Aradığın araç yoksa **Eklenti ekle** ile kendi şablonunu yaz. Kod bilmen gerekmez: ayar dosyasını yapıştır, renklerin yerine `{{background}}` gibi yer tutucular koy. Kataloğa kalıcı eklenti katmak için [CONTRIBUTING.md](CONTRIBUTING.md).
+Aradığın araç yoksa **Eklenti ekle** ile kendi şablonunu yaz. Kod bilmen gerekmez: ayar dosyasını yapıştır, renklerin yerine `{{background}}` gibi yer tutucular koy.
+
+## Topluluk
+
+`topluluk.html` sayfası [`community/`](community) klasöründeki eklentileri gösterir. İki tür vardır:
+
+- **Beceri:** ajana bir işi nasıl yapacağını anlatan metin. Aynı `SKILL.md` Claude, Codex ve Cursor ile uyumludur.
+- **Şablon:** temanın renkleriyle dolan ayar dosyası.
+
+Her eklenti türetilebilir; kaynağı belirtilir. Çalıştırılabilir program dosyası kabul edilmez, her gönderi otomatik süzgeçten ve insan incelemesinden geçer. Kataloğa eklenti katmak için [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Geliştirme
 
@@ -41,8 +60,7 @@ npm run build      # dist/ klasörüne yayın sürümü
 
 ## Yol haritası
 
-- **1.1** Fotoğraftan palet, masaüstü ajan uygulamaları için tema eklentisi
-- **1.2** JetBrains, Neovim, Zed, Sublime, tmux, Starship, macOS Terminal, GNOME/KDE, Obsidian, Slack, tasarım belirteçleri, Figma
+- **1.2** Fotoğraftan palet, JetBrains, Neovim, Zed, Sublime, Starship, macOS Terminal, GNOME/KDE, Slack, tasarım belirteçleri, Figma
 - **1.3** Proje türüne göre ajan talimat şablonları, yeni durum satırları, kontrast denetleyen komut satırı aracı
 
 ---
@@ -51,12 +69,14 @@ npm run build      # dist/ klasörüne yayın sürümü
 
 ## English
 
-**A theme workshop for terminals, editors and AI tools.** Pick one color; Palet builds a readable 20-color theme and takes it to the tools you use. It runs entirely in your browser: no server, no account, no tracking.
+**A theme workshop and plugin community for AI agents.** Pick one color; Palet builds a readable 20-color theme and takes it to Claude, Codex, Cursor, your terminal and your editor. Install skills others wrote, remix them, share your own. It runs entirely in your browser: no server, no account, no tracking.
 
 - Colors are generated in OKLCH, and red stays red.
 - Every theme is measured on 48 points: WCAG and APCA contrast, color meaning, and red/green separation for protanopia and deuteranopia. Failing colors get the smallest possible fix.
 - Live preview of a coding agent, a shell and an editor.
 - Themes live inside the link. Nothing is uploaded.
+- Themes for Claude Code, the Claude desktop app, Codex (terminal and app) and the Cursor editor.
+- A community gallery of agent skills and color templates, one readable text file each, in `community/`.
 - Plugins for Windows Terminal, iTerm2, Ghostty, Kitty, WezTerm, Alacritty, VS Code and CSS, plus a themed agent status line and a `DESIGN.md` generator for AI agents. Write your own with a simple template.
 
 ## Lisans / License

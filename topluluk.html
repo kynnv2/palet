@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Sayfa hiçbir dış adrese bağlanamaz: verinin dışarı çıkmadığının güvencesi. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#111315" />
+    <meta name="author" content="Sobremesa Digital" />
+    <meta
+      name="description"
+      content="Claude, Codex ve Cursor için beceriler ve renk şablonları. Kur, türet, paylaş."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Palet Topluluk" />
+    <meta property="og:description" content="Yapay zekâ ajanları için paylaşılan beceriler." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>Topluluk · Palet</title>
+    <script type="module" src="/src/topluluk.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Palet’in çalışması için JavaScript gerekir. / Palet needs JavaScript to run.</noscript>
+  </body>
+</html>

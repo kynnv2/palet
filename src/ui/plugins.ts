@@ -6,7 +6,8 @@ import { copyText, h, icon, rich, saveFile, segmented } from './dom';
 import { readStorage, writeStorage } from './store';
 
 const KEY = 'palet:plugins';
-const ORDER: readonly Category[] = ['terminal', 'editor', 'agent', 'web', 'custom'];
+const AGENTS: readonly string[] = ['claude-code', 'claude-desktop', 'codex-cli', 'codex-app', 'cursor'];
+const ORDER: readonly Category[] = ['agent', 'terminal', 'editor', 'web', 'custom'];
 
 function loadCustom(): CustomPlugin[] {
   try {
@@ -26,12 +27,12 @@ export function openInstall(id?: string): void {
 let onInstall: (event: Event) => void = () => {};
 
 /** Önizlemenin altındaki sonraki adım: temayı seçen kişi ne yapacağını burada görür. */
-export function usePanel({ t, lang, view }: Context): HTMLElement {
-  const common = {
-    windows: ['windows-terminal', 'vscode', 'statusline'],
-    mac: ['iterm2', 'vscode', 'statusline'],
-    linux: ['ghostty', 'kitty', 'vscode', 'statusline'],
-  }[view.os];
+export function usePanel({ store, t, lang, view }: Context): HTMLElement {
+  // Codex uygulaması ve Claude masaüstü Linux’ta yok.
+  const common = PLUGINS.filter(
+    (plugin) => AGENTS.includes(plugin.id) && plugin.install(themeOf(store.state, t))[view.os],
+  );
+  const terminal = { windows: 'windows-terminal', mac: 'iterm2', linux: 'ghostty' }[view.os];
   return h(
     'section',
     { class: 'use', 'aria-labelledby': 'use-title' },
@@ -39,14 +40,14 @@ export function usePanel({ t, lang, view }: Context): HTMLElement {
     h(
       'div',
       { class: 'bar' },
-      ...common.map((id) => {
-        const { label } = PLUGINS.find((plugin) => plugin.id === id)!;
-        return h(
+      ...common.map(({ id, label }) =>
+        h(
           'button',
           { type: 'button', class: 'btn primary', onClick: () => openInstall(id) },
           typeof label === 'string' ? label : label[lang],
-        );
-      }),
+        ),
+      ),
+      h('button', { type: 'button', class: 'btn', onClick: () => openInstall(terminal) }, t.useTerminal),
       h('button', { type: 'button', class: 'btn', onClick: () => openInstall() }, t.useOther),
     ),
   );

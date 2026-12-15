@@ -131,8 +131,8 @@ test('VS Code eklenti paketi iner', async ({ page }) => {
 test('tema seçen kişi sonraki adımı görür ve kuruluma ulaşır', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Erguvan', exact: true }).click();
-  await page.getByRole('region', { name: 'Bu temayı nerede kullanacaksın?' }).getByRole('button', { name: 'VS Code' }).click();
-  await expect(page.locator('#plugin-title')).toHaveText('VS Code');
+  await page.getByRole('region', { name: 'Bu temayı nerede kullanacaksın?' }).getByRole('button', { name: 'Cursor' }).click();
+  await expect(page.locator('#plugin-title')).toHaveText('Cursor');
   await expect(page.locator('#plugin-title')).toBeFocused();
   await expect(page.getByRole('button', { name: 'palet-erguvan.vsix indir' })).toBeInViewport();
   await page.getByRole('button', { name: 'Temayı kur' }).click();

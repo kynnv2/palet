@@ -3,7 +3,7 @@ export const tr = {
   by: 'Sobremesa Digital',
   skip: 'İçeriğe geç',
   headline: 'Tek bir renk seç, gerisi uysun.',
-  lead: 'Palet, seçtiğin renkten okunaklı bir tema kurar; terminaline, editörüne ve yapay zekâ ajanına götürür.',
+  lead: 'Palet, seçtiğin renkten okunaklı bir tema kurar; Claude, Codex ve Cursor gibi yapay zekâ araçlarına, terminaline ve editörüne götürür.',
   undo: 'Geri al',
   redo: 'Yinele',
   share: 'Paylaş',
@@ -89,6 +89,7 @@ export const tr = {
   installTheme: 'Temayı kur',
   useTitle: 'Bu temayı nerede kullanacaksın?',
   useHint: 'Programını seç; dosyasını ve adım adım kurulumunu göstereyim.',
+  useTerminal: 'Terminalim',
   useOther: 'Başka bir program',
 
   plugins: 'Kurulum ve eklentiler',
