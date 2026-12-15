@@ -120,7 +120,8 @@ export async function renderPng(theme: Theme, lang: Lang): Promise<Blob> {
   ctx.font = `400 20px ${SANS}`;
   ctx.fillText('Sobremesa Digital', x, PNG_HEIGHT - 56);
 
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('png'))), 'image/png'),
-  );
+  // toBlob işi tarayıcının boş vaktine bırakır; yoğun anda 7 saniye sürebiliyor.
+  const [, data = ''] = canvas.toDataURL('image/png').split(',');
+  if (!data) throw new Error('png');
+  return new Blob([Uint8Array.from(atob(data), (ch) => ch.charCodeAt(0))], { type: 'image/png' });
 }
