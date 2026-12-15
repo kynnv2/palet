@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Sayfa hiçbir dış adrese bağlanamaz: verinin dışarı çıkmadığının güvencesi. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#111315" />
+    <meta name="author" content="Sobremesa Digital" />
+    <meta
+      name="description"
+      content="Tek renkten okunaklı terminal, editör ve yapay zekâ ajanı teması. Tarayıcında çalışır, açık kaynak."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Palet · Tema atölyesi" />
+    <meta property="og:description" content="Tek bir renk seç, gerisi uysun." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>Palet · Terminal, editör ve yapay zekâ araçları için tema atölyesi</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Palet’in çalışması için JavaScript gerekir. / Palet needs JavaScript to run.</noscript>
+  </body>
+</html>

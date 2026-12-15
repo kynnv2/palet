@@ -1,0 +1,31 @@
+{
+  "name": "palet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal, editör ve yapay zekâ araçları için tema atölyesi",
+  "author": "Sobremesa Digital",
+  "license": "MIT",
+  "homepage": "https://sobremesadigital.com.tr",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run build && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

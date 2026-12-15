@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.claude/
+# Ekip içi notlar
+BASLANGIC_PROMPTU.md
+taslak-temalar.json
