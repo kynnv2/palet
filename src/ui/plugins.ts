@@ -355,7 +355,8 @@ export function pluginPanel(context: Context): Panel {
     const id = (event as CustomEvent<string | undefined>).detail;
     if (id) choose(id);
     const title = document.getElementById(id ? 'plugin-title' : 'plugins-title');
-    document.getElementById('plugins')?.scrollIntoView({ block: 'start' });
+    // Yumuşak kaydırma, süren bir başka kaydırmayla çakışınca yarıda kalabiliyor.
+    document.getElementById('plugins')?.scrollIntoView({ block: 'start', behavior: 'instant' });
     title?.focus({ preventScroll: true });
   };
   document.addEventListener('palet:install', onInstall);
