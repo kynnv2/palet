@@ -93,6 +93,23 @@ test('türet: kopya açılır, denetlenir, yenilenince durur, indirilip geri aç
   await expect(page.getByLabel('Ad', { exact: true })).toHaveValue('Sabırlı hata avcısı');
 });
 
+test('gönder düğmesi GitHub’da dolu dosya sayfasını açar', async ({ page }) => {
+  await page.goto(`${URL}#yeni:tmux`);
+  await page.getByLabel('Ad', { exact: true }).fill('Benim tmux');
+  await page.getByLabel('Görünecek adın').fill('Deneme');
+  // Gerçek siteye gitmeden yalnız açılacak adresi yakala.
+  await page.evaluate(() => {
+    window.open = (url) => {
+      document.body.dataset['opened'] = String(url);
+      return null;
+    };
+  });
+  await page.getByRole('button', { name: 'GitHub’da gönder' }).click();
+  const opened = decodeURIComponent((await page.locator('body').getAttribute('data-opened'))!);
+  expect(opened).toContain('https://github.com/kynnv2/palet/new/main?filename=community/benim-tmux.md');
+  expect(opened).toContain('based-on: tmux');
+});
+
 test('olmayan eklenti ve bozuk adres sayfayı bozmaz', async ({ page }) => {
   await page.goto(`${URL}#yok-boyle`);
   await expect(page.getByText('Bu eklenti bulunamadı')).toBeVisible();

@@ -2,6 +2,8 @@
 
 **Yapay zekâ ajanları için tema atölyesi ve eklenti topluluğu.** [English below](#english)
 
+**[Palet'i aç / Open Palet](https://kynnv2.github.io/palet/)** · **[Topluluk / Community](https://kynnv2.github.io/palet/topluluk.html)**
+
 Tek bir renk seç; Palet ondan 20 renklik, okunaklı bir tema kursun ve Claude, Codex, Cursor gibi araçlara, terminaline, editörüne götürsün. Toplulukta başkalarının yazdığı becerileri kur, değiştir, kendininkini paylaş. Tamamen tarayıcıda çalışır: sunucu, hesap, izleme yok.
 
 ![Granit teması: solda bir kodlama ajanı oturumu, sağda 16 renk](docs/granit.png)
