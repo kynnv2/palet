@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env['CI']),
-  reporter: 'list',
+  reporter: process.env['CI'] ? [['list'], ['github']] : 'list',
   use: { baseURL: 'http://localhost:4174', locale: 'tr-TR' },
   projects: [
     { name: 'masaustu', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
