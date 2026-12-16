@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://palet.sobremesadigital.com.tr/sitemap.xml
